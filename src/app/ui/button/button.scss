@@ -1,0 +1,91 @@
+// :host — это сам <button>, на котором живёт компонент
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    opacity var(--transition);
+}
+
+// Размеры
+:host(.ui-button--sm) {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+:host(.ui-button--md) {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-md);
+}
+:host(.ui-button--lg) {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-lg);
+}
+
+// Варианты
+:host(.ui-button--primary) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+:host(.ui-button--primary:hover) {
+  background: var(--color-primary-hover);
+}
+
+:host(.ui-button--secondary) {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+:host(.ui-button--secondary:hover) {
+  border-color: var(--color-primary);
+}
+
+:host(.ui-button--ghost) {
+  background: transparent;
+  color: var(--color-primary);
+}
+:host(.ui-button--ghost:hover) {
+  background: var(--color-bg);
+}
+
+:host(.ui-button--danger) {
+  background: var(--color-danger);
+  color: var(--color-on-primary);
+}
+:host(.ui-button--danger:hover) {
+  background: var(--color-danger-hover);
+}
+
+// Состояния
+:host(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+} // фокус с клавиатуры
+:host([disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor; // цвет спиннера = цвет текста кнопки
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

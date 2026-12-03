@@ -1,0 +1,15 @@
+@use 'styles/tokens'; // подключаем токены (подчёркивание в имени файла не пишем)
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
