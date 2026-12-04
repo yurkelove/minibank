@@ -1,0 +1,26 @@
+<h1>История</h1>
+
+<div class="filters">
+  <input type="search" placeholder="Поиск по описанию" aria-label="Поиск" [formControl]="search" />
+  <select aria-label="Категория" [formControl]="category">
+    <option value="all">Все категории</option>
+    @for (c of categories; track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+</div>
+
+@if (loading()) {
+  <ui-skeleton height="56px" />
+} @else if (transactions().length === 0) {
+  <p>Ничего не найдено.</p>
+} @else {
+  <p>Найдено: {{ transactions().length }}</p>
+  @for (t of transactions(); track t.id) {
+    <div class="row">
+      <span>{{ t.date | date: 'dd.MM.yyyy' }}</span>
+      <span>{{ t.description }}</span>
+      <span [class.income]="t.amount > 0">{{ t.amount | currency: 'UAH' : 'symbol-narrow' }}</span>
+    </div>
+  }
+}
