@@ -1,0 +1,15 @@
+<a routerLink="/cards">← Все карты</a>
+
+@if (card.isLoading()) {
+  <ui-skeleton height="160px" />
+} @else if (card.error()) {
+  <p role="alert">Карта не найдена.</p>
+} @else if (card.value(); as c) {
+  <h1>{{ c.title }}</h1>
+  <p>{{ c.number }} · действует до {{ c.expires }}</p>
+  <p>Баланс: {{ c.balance }} {{ c.currency }}</p>
+  <p>Статус: {{ frozen() ? 'заморожена' : 'активна' }}</p>
+  <button uiButton variant="ghost" (click)="toggleFreeze()">
+    {{ frozen() ? 'Разморозить' : 'Заморозить' }}
+  </button>
+}

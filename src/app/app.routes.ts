@@ -10,12 +10,24 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         title: 'Главная — MiniBank',
-        loadComponent: () => import('./features/dashboard/dashboard/dashboard').then((m) => m.Dashboard),
+        loadComponent: () =>
+          import('./features/dashboard/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
         path: 'cards',
-        title: 'Карты — MiniBank',
-        loadComponent: () => import('./features/cards/cards/cards').then((m) => m.Cards),
+        children: [
+          {
+            path: '',
+            title: 'Карты — MiniBank',
+            loadComponent: () => import('./features/cards/cards/cards').then((m) => m.Cards),
+          },
+          {
+            path: ':id',
+            title: 'Карта — MiniBank',
+            loadComponent: () =>
+              import('./features/cards/card-details/card-details').then((m) => m.CardDetails),
+          },
+        ],
       },
       {
         path: 'history',
@@ -25,7 +37,8 @@ export const routes: Routes = [
       {
         path: 'transfer',
         title: 'Перевод — MiniBank',
-        loadComponent: () => import('./features/transfer/transfer/transfer').then((m) => m.Transfer),
+        loadComponent: () =>
+          import('./features/transfer/transfer/transfer').then((m) => m.Transfer),
       },
     ],
   },

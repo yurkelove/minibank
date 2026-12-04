@@ -1,0 +1,25 @@
+<h1>Карты</h1>
+
+@if(cards.isLoading()) {
+<div class="grid">
+    @for(i of [1,2,3]; track i) {
+    <ui-skeleton height='140px' />
+    }
+</div>
+} @else if (cards.error()) {
+<p role="alert">Не удалось загрузить карты.</p>
+<button uiButton variant="ghost" (click)="cards.reload()">Повторить</button>
+} @else {
+<div class="grid">
+    @for (card of cards.value(); track card.id) {
+    <a class="card" [routerLink]="['/cards', card.id]">
+        <strong>{{ card.title }}</strong>
+        <span>{{ card.number }}</span>
+        <span>{{ card.balance }} {{ card.currency }}</span>
+        @if (card.frozen) {
+        <span class="badge">Заморожена</span>
+        }
+    </a>
+    }
+</div>
+}
