@@ -1,0 +1,7 @@
+@for (item of bars(); track item.category) {
+  <div class="row">
+    <span class="label">{{ item.category }}</span>
+    <div class="bar"><div class="bar__fill" [style.width.%]="item.percent"></div></div>
+    <span class="value">{{ item.amount | currency: 'UAH' : 'symbol-narrow' : '1.0-0' }}</span>
+  </div>
+}

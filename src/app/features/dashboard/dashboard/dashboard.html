@@ -1,0 +1,46 @@
+<h1>Главная</h1>
+<p>{{ today | date: 'fullDate' }}</p>
+
+@let state = data();
+
+@if (state === undefined) {
+  <div class="tiles">
+    @for (i of [1, 2, 3]; track i) {
+      <ui-skeleton height="90px" />
+    }
+  </div>
+} @else if (state === null) {
+  <p role="alert">Не удалось загрузить данные. Обновите страницу.</p>
+} @else {
+  <div class="tiles">
+    <div class="tile">
+      <span>Баланс (₴)</span>
+      <strong>{{ state.summary.totalBalance | currency: 'UAH' : 'symbol-narrow' }}</strong>
+    </div>
+    <div class="tile">
+      <span>Доходы</span>
+      <strong>{{ state.summary.income | currency: 'UAH' : 'symbol-narrow' : '1.0-0' }}</strong>
+    </div>
+    <div class="tile">
+      <span>Расходы</span>
+      <strong>{{ state.summary.expenses | currency: 'UAH' : 'symbol-narrow' : '1.0-0' }}</strong>
+    </div>
+  </div>
+
+  <h2>Мои карты</h2>
+  <ul>
+    @for (card of state.cards; track card.id) {
+      <li>{{ card.title }} — {{ card.number | maskCard }}</li>
+    }
+  </ul>
+
+  <h2>Расходы по категориям</h2>
+  @defer (on viewport) {
+    <!-- ④ -->
+    <app-spending-chart [data]="state.summary.spending" />
+  } @placeholder (minimum 200ms) {
+    <ui-skeleton height="220px" />
+  } @loading (after 100ms; minimum 400ms) {
+    <ui-skeleton height="220px" />
+  }
+}

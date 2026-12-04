@@ -6,7 +6,7 @@
   <p role="alert">Карта не найдена.</p>
 } @else if (card.value(); as c) {
   <h1>{{ c.title }}</h1>
-  <p>{{ c.number }} · действует до {{ c.expires }}</p>
+  <p>{{ c.number | maskCard }} · действует до {{ c.expires }}</p>
   <p>Баланс: {{ c.balance }} {{ c.currency }}</p>
   <p>Статус: {{ frozen() ? 'заморожена' : 'активна' }}</p>
   <button uiButton variant="ghost" (click)="toggleFreeze()">

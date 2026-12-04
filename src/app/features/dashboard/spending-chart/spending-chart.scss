@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  min-height: 220px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.bar {
+  height: 12px;
+  background: var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.bar__fill {
+  height: 100%;
+  background: var(--color-primary);
+}
+.value {
+  text-align: right;
+}
