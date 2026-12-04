@@ -1,0 +1,50 @@
+<h1>Перевод</h1>
+
+<form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    С карты
+    <select formControlName="fromCardId">
+      <option value="">Выберите карту</option>
+      @for (card of cards.value(); track card.id) {
+        <option [value]="card.id">{{ card.title }} {{ card.number | maskCard }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    На карту (16 цифр)
+    <input type="text" inputmode="numeric" maxlength="16" formControlName="toCard" />
+  </label>
+  @if (form.controls.toCard.touched && form.controls.toCard.invalid) {
+    <p class="error" role="alert">Введите 16 цифр номера карты</p>
+  }
+
+  <label>
+    Сумма
+    <ui-amount-input formControlName="amount" />
+  </label>
+  @if (form.controls.amount.touched && form.controls.amount.invalid) {
+    <p class="error" role="alert">
+      @if (form.controls.amount.hasError('required')) {
+        Введите сумму
+      } @else if (form.controls.amount.hasError('min')) {
+        Минимум 1 ₴
+      } @else {
+        Максимум 100 000 ₴
+      }
+    </p>
+  }
+
+  <label>
+    Комментарий
+    <input type="text" formControlName="comment" />
+  </label>
+
+  <button uiButton type="submit" [loading]="status() === 'sending'">Перевести</button>
+</form>
+
+@if (status() === 'success') {
+  <p role="status">Перевод выполнен.</p>
+} @else if (status() === 'error') {
+  <p class="error" role="alert">{{ errorMessage() }}</p>
+}
