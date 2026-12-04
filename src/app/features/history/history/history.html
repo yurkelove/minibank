@@ -15,12 +15,11 @@
 } @else if (transactions().length === 0) {
   <p>Ничего не найдено.</p>
 } @else {
-  <p>Найдено: {{ transactions().length }}</p>
-  @for (t of transactions(); track t.id) {
-    <div class="row">
+  <cdk-virtual-scroll-viewport class="list" itemSize="56">
+    <div *cdkVirtualFor="let t of transactions(); trackBy: trackById" class="row">
       <span>{{ t.date | date: 'dd.MM.yyyy' }}</span>
       <span>{{ t.description }}</span>
       <span [class.income]="t.amount > 0">{{ t.amount | currency: 'UAH' : 'symbol-narrow' }}</span>
     </div>
-  }
+  </cdk-virtual-scroll-viewport>
 }

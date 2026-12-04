@@ -16,10 +16,11 @@ import {
 import { API_CONFIG } from '../../../core/api/api-config';
 import { CATEGORIES, Transaction } from '../../../core/api/models';
 import { UiSkeleton } from '../../../ui/skeleton/skeleton';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'app-history',
-  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, UiSkeleton],
+  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, UiSkeleton, ScrollingModule],
   templateUrl: './history.html',
   styleUrl: './history.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +33,8 @@ export class History {
   protected readonly search = new FormControl('', { nonNullable: true });
   protected readonly category = new FormControl('all', { nonNullable: true });
   protected readonly loading = signal(true);
+
+  protected readonly trackById = (_: number, t: Transaction) => t.id;
 
   protected readonly transactions = toSignal(
     combineLatest([
