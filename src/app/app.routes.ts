@@ -1,10 +1,18 @@
 import { Routes } from '@angular/router';
 import { Shell } from './core/layout/shell/shell';
+import { authGuard, guestGuard } from './core/auth/auth.guards';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    title: 'Вход — MiniBank',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/login/login/login').then((m) => m.Login),
+  },
+  {
     path: '',
     component: Shell,
+    canActivate: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {

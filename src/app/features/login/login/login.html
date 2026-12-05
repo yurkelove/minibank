@@ -1,0 +1,30 @@
+<form class="login" (submit)="onSubmit($event)" novalidate>
+  <h1>Вход в MiniBank</h1>
+
+  <label>
+    Email
+    <input type="email" autocomplete="username" [formField]="loginForm.email" />
+  </label>
+  @if (loginForm.email().touched() && loginForm.email().invalid()) {
+    @for (error of loginForm.email().errors(); track error.kind) {
+      <p class="error" role="alert">{{ error.message }}</p>
+    }
+  }
+
+  <label>
+    Пароль
+    <input type="password" autocomplete="current-password" [formField]="loginForm.password" />
+  </label>
+  @if (loginForm.password().touched() && loginForm.password().invalid()) {
+    @for (error of loginForm.password().errors(); track error.kind) {
+      <p class="error" role="alert">{{ error.message }}</p>
+    }
+  }
+
+  <button uiButton type="submit" [loading]="loginForm().submitting()">Войти</button>
+
+  @if (serverError()) {
+    <p class="error" role="alert">{{ serverError() }}</p>
+  }
+  <p class="hint">Демо: любой email и пароль <code>demo1234</code></p>
+</form>

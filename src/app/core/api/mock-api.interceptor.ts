@@ -22,7 +22,7 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   // параметры из { params: {...} } лежат в req.params, а не в req.url
   const params = new URLSearchParams(url.search);
   req.params.keys().forEach((k) => params.set(k, req.params.get(k) ?? ''));
-  const result = handle(req.method, path, params, req.body);
+  const result = handle(req.method, path, params, req.body, req.headers.has('Authorization'));
 
   const wait = path === '/transactions' ? 100 + Math.random() * 700 : delayMs;
 
@@ -36,7 +36,15 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   return timer(wait).pipe(switchMap(() => response$)); // ④
 };
 
-function handle(method: string, path: string, params: URLSearchParams, body: unknown): MockResult {
+function handle(
+  method: string,
+  path: string,
+  params: URLSearchParams,
+  body: unknown,
+  authorized: boolean,
+): MockResult {
+  if (path !== '/login' && !authorized) return fail(401, 'Требуется вход');
+
   if (method === 'POST' && path === '/login') {
     const { password } = body as { email: string; password: string };
     return password === 'demo1234'

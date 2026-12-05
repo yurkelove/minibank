@@ -7,6 +7,7 @@ import { mockApiInterceptor } from './core/api/mock-api.interceptor';
 import { registerLocaleData } from '@angular/common';
 import localeUk from '@angular/common/locales/uk';
 import { LOCALE_ID } from '@angular/core';
+import { authTokenInterceptor } from './core/interceptors/token.interceptors';
 
 registerLocaleData(localeUk);
 
@@ -20,7 +21,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(
       withFetch(), // Http запросы через fetch вместо XMLRequest
-      withInterceptors([mockApiInterceptor]),
+      withInterceptors([authTokenInterceptor, mockApiInterceptor]),
     ),
   ],
 };

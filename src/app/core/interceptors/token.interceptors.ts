@@ -1,11 +1,24 @@
-// import { HttpInterceptor, HttpInterceptorFn } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptor, HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthService } from '../auth/auth.service';
+import { catchError, throwError } from 'rxjs';
 
-// export const authToken: HttpInterceptorFn = (req, next) => {
-//   const token = inject(AuthService).token();
+export const authTokenInterceptor: HttpInterceptorFn = (req, next) => {
+  const auth = inject(AuthService);
+  const token = auth.token();
 
-//   if (!token || req.url.startsWith('/api')) {
-//     return next(req);
-//   }
+  const authReq = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
 
-//   return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
-// };
+  return next(authReq).pipe(
+    catchError((error: unknown) => {
+      if (
+        error instanceof HttpErrorResponse &&
+        error.status === 401 &&
+        !req.url.endsWith('/login')
+      ) {
+        auth.logout();
+      }
+      return throwError(() => error);
+    }),
+  );
+};
