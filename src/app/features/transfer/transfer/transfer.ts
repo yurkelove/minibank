@@ -2,12 +2,13 @@ import { HttpClient, HttpErrorResponse, httpResource } from '@angular/common/htt
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { EMPTY, Subject, catchError, exhaustMap, tap } from 'rxjs';
+import { EMPTY, Subject, catchError, exhaustMap, filter, tap } from 'rxjs';
 import { API_CONFIG } from '../../../core/api/api-config';
 import { Card, TransferRequest, TransferResult } from '../../../core/api/models';
 import { UiAmountInput } from '../../../ui/amount-input/amount-input';
 import { UiButton } from '../../../ui/button/button';
 import { MaskCardPipe } from '../../../ui/mask-card/mask-card.pipe';
+import { ConfirmService } from '../../../core/confirm/confirm.service';
 
 @Component({
   selector: 'app-transfer',
@@ -17,6 +18,8 @@ import { MaskCardPipe } from '../../../ui/mask-card/mask-card.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Transfer {
+  private readonly confirmService = inject(ConfirmService);
+
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly http = inject(HttpClient);
   private readonly baseUrl = inject(API_CONFIG).baseUrl;
@@ -67,7 +70,16 @@ export class Transfer {
       this.form.markAllAsTouched(); // показывает все ошибки сразу, если пользователь нажал «Отправить» с пустой формой.
       return;
     }
-    this.submit$.next(this.form.getRawValue() as TransferRequest);
+
+    const request = this.form.getRawValue() as TransferRequest;
+    this.confirmService
+      .confirm({
+        title: 'Подтвердите перевод',
+        message: `Перевести ${request.amount} ₴ на карту •••• ${request.toCard.slice(-4)}?`,
+        confirmText: 'Перевести',
+      })
+      .pipe(filter(Boolean))
+      .subscribe(() => this.submit$.next(request));
   }
 
   canLeave(): boolean {
