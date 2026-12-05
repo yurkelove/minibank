@@ -1,5 +1,10 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  PreloadAllModules,
+  provideRouter,
+  withComponentInputBinding,
+  withPreloading,
+} from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -18,6 +23,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(), //ид из адреса попадет прямо в input() компонента (урок6)
+      withPreloading(PreloadAllModules), // PreloadAllModules грузит всё после старта.
+      // Для больших приложений пишут свою PreloadingStrategy (например, грузить только то, у чего в маршруте data: { preload: true }) — не надо тратить трафик пользователя на страницы, куда он не зайдёт.
     ),
     provideHttpClient(
       withFetch(), // Http запросы через fetch вместо XMLRequest
