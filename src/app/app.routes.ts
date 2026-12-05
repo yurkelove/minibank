@@ -22,6 +22,10 @@ export const routes: Routes = [
           import('./features/dashboard/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
+        path: 'lab',
+        loadComponent: () => import('./features/lab/lab/lab').then((m) => m.Lab),
+      },
+      {
         path: 'cards',
         children: [
           {
