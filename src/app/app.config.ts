@@ -13,6 +13,7 @@ import { registerLocaleData } from '@angular/common';
 import localeUk from '@angular/common/locales/uk';
 import { LOCALE_ID } from '@angular/core';
 import { authTokenInterceptor } from './core/interceptors/token.interceptors';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 registerLocaleData(localeUk);
 
@@ -30,5 +31,6 @@ export const appConfig: ApplicationConfig = {
       withFetch(), // Http запросы через fetch вместо XMLRequest
       withInterceptors([authTokenInterceptor, mockApiInterceptor]),
     ),
+    provideClientHydration(withEventReplay()),
   ],
 };
